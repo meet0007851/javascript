@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h1>
+        inheritance with find the pi value
+    </h1>
+    <script>
+        class shape 
+        {
+            getPi()
+            {
+               let pi=3.1416;
+                return pi;
+            }
+            getSquare(number)
+
+            {
+                let square = number * number;
+                return square;
+            }
+        }
+        class circle extends shape{
+            constructor(radius)
+            
+            {
+                super();
+                this.radius=radius;
+              
+            }
+            getArea()
+
+            {
+
+                let area = super.getPi + super.getSquare(this.radius);
+                return area;
+            }
+        }
+        class cylinder extends shape
+        {
+            constructor(radius,height)
+            {
+                super();
+                this.radius;
+                this.height;
+                
+            }
+            getSurfaceArea()
+            {
+                let surface = (2 * super.getPi() * super.getArea(super.radius)) + (1 * super.getPi() * this.radius * this.height);
+                return surface; 
+            }
+            
+        }
+        let radius = parseInt(prompt("entre radius value"));
+        var a = new circle(radius);
+        let area = a.getArea();
+        console.log(`area of the circle is = ${area}`);
+
+        radius = parseInt(prompt("enter radius value"));
+        let height = parseInt(prompt("enter height value"));
+        let c1 = new cylinder(radius,height);
+        let surface = c1.getSurfaceArea();
+        console.log(`surface area of the given =${surface}}`)
+    </script>
+</body>
+</html>

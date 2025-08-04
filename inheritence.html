@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>
+        inheritence 
+    </h1>
+    <script>
+        class person
+        {
+            constructor(name)
+            {
+                this.name=name;
+                document.write("constroctor class called");
+            }
+            walk(){
+                document.write(`person ${this.name} can walk`);
+            }
+            talk()
+            {
+                document.write(`person ${this.name}can talk `)
+            }
+        }
+        class student extends person
+        {
+            constructor(name,language)
+            {
+                super(name);
+                this.language= language;
+            }
+            
+        read()
+        {
+            document.write(`student  ${this.language}  can read this`);
+        }
+
+        write()
+        {
+            document.write(`student ${this.language} can write this`);
+        }
+        whatICanDo()
+        {
+            super.walk();
+            super.talk();
+            this.read();
+            this.write();
+
+        }
+        }
+        var s1 = new student('meet','gujrati');
+        s1.whatICanDo();
+    </script>
+</body>
+</html>

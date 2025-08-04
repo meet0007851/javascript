@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container-fluid mt-5">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="text-center">Player Registration</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="playerForm" onsubmit="return AddPlayer(event)">
+                            <div mb-3>
+                            <label class="form-label mb-2" for="tshirtNumber">T-shirt Number</label>
+                            <input type="number" id="tshirtNumber" class="form-control mb-3 p-2"
+                                placeholder="Enter T-shirt Number" name="tshirtNumber" required>
+                            </div>
+                            <div mb-3>
+                                <label class="form-label" for="playerName">
+                                    player Name
+                                </label>
+                                <input type="text" class="form-control" id="playerName" placeholder="enter player name" name="playerName">
+                            </div>
+                            <div class="d-flex justify-content-end mt-3">
+                                <button type="submit" id="begin" class="btn btn-primary me-3">add addAtStart</button> 
+                                <button type="submit" id="end" class="btn btn-primary">addAtEnd</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-9">
+                <div class="row" id="output">
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+<script>
+    //create empty array
+    var players = [];
+
+  
+function addAtStart(value) {
+    players.unshift(value);
+}
+
+function addAtEnd(value) {
+    players.push(value);
+}
+ 
+
+    function display()
+    {
+        let output = document.getElementById('output');
+        let temp = '';
+
+        players.map(function(item) {
+            console.log(item);
+            temp += `
+                     <div class="col-md-2 mb-3">
+            <div class="card shadow">
+                <div class="card-body">
+                    <div class="display-1 text-center">${item.number}</div>
+                    <div class="fw-bold text-center">${item.name}</div>
+                </div>
+            </div>
+        </div> `
+        });
+        output.innerHTML=temp;
+    }
+
+
+    function AddPlayer(e) {
+            
+            let buttonId = e.submitter.id;
+            console.log(buttonId);
+            let tshirtNumber = document.getElementById('tshirtNumber').value;
+            let playerName = document.getElementById('playerName').value;
+            //console.log(tshirtNumber,playerName);
+            //create object
+            let player = {
+                number:tshirtNumber,
+                name: playerName
+            };
+            //console.log(player);
+            if (buttonId === 'begin') {
+                //insert at beginning
+                addAtStart(player);
+            }
+            else if(buttonId === 'end'){
+                //insert at end
+                addAtEnd(player);
+            }
+            display();
+            return false;
+        }
+</script>
+ 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

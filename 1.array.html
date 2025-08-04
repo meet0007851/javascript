@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+
+    <h1 style="text-align: center;">
+        start the array value can be store using the map tag to it can be definne 
+    </h1>
+    <div id="output">
+
+    </div>
+    <script>
+            var player = [];
+            function addStart(value)
+            {
+                player.unshift(value);
+            }
+            function addEnd(value)
+            {
+                player.push(value);
+            }
+            function deleteStart()
+            {
+                player.shift();
+            }
+            function deleteEnd()
+            {
+                player.pop();
+            }
+
+            function data()
+            {
+                var output = document.getElementById('output');
+
+                var temp = '';
+
+                player.map(function(item)
+                {
+                    console.log(item);
+                    temp += item + "";
+
+                });
+                output.innerHTML +=  "<li>"  + temp + "</li>" ;
+
+            }
+
+            addStart('meet');
+            data();
+            addEnd('no name')
+            data();
+            deleteEnd();
+            data();
+            deleteStart();
+            data();
+    </script>
+</body>
+</html>

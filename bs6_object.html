@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<table border="1" width="100%" cellpadding="10px">
+    <tr>
+        <div id="fruit"></div>
+        <div id="grain"></div>
+        <div id="kichan"></div>
+    </tr></table>
+    <script>
+        var fruits = ['banana','apple','mango'];
+        var grains =["rise","grains"];
+        function showItem(target,list)
+        {
+            temp = "";
+            list.map(function (item){
+                temp += item +'<br/>';
+            });
+            document.getElementById(target).innerHTML =temp;
+
+        }
+        showItem('fruit',fruits);
+        showItem('grain',grains);
+ 
+    </script>
+ 
+</body>
+</html>

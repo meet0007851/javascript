@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1> start object</h1>
+    <script>
+        var myPath = {
+
+                num1:10,
+                num2:20,
+                add:function ()
+                {
+                    document.write("addition" ,this.num1+this.num2);
+                },
+
+                sub:function ()
+                {
+                    document.write("subtraction",this.num1 - this.num2);
+
+                },
+                mul:function()
+                {
+                    document.write("multiplication", this.num1 * this.num2);
+                },
+        }
+        myPath.add();
+        myPath.sub();
+        myPath.mul();
+
+    </script>
+</body>
+</html>

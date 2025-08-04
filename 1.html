@@ -1,0 +1,55 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        
+        #red
+        {
+            background-color: red;
+            height: 500px;
+            width: 500px;
+            align-items: center;
+            margin: auto;
+            display: flex;
+        }
+        #blue
+        {
+            background-color: rgb(100, 165, 245);
+            height: 350px;
+            width: 350px;
+            margin: auto;
+        }
+        #green
+        {
+            background-color: green;
+            height: 250px;
+            width: 250px;
+            margin: auto;
+            margin-top: 45px;
+        }
+    </style>
+ </head>
+ <body>
+    <div id="red">
+        <div id="blue">
+            <div id="green">
+            </div>
+        </div>
+    </div>
+    <script>
+         
+    var divs = document.getElementsByTagName('div');
+    for(let index = 0; index  < divs.length; index++)
+    {
+        divs[index].addEventListener('click' ,function ()
+    {
+        alert(this.id);
+    },true);
+    }
+    </script>
+
+ </body>
+ </html>

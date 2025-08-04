@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h1>
+        second method to create object
+    </h1>
+    
+    <script>
+        let today = new Object(
+        {
+            date : 2,
+            month : 3,
+            year : 2025,
+            hour : 10,
+            min  : 60,
+            sec : 10,
+            printDate:function()
+            {
+                var temp = this.date +"-"+ this.month +"-" + this.year;
+                document.write(temp);
+                console.log(temp);
+            },
+            printTime:function()
+            {
+               let temp = this.min + "-"+ this.hour;
+               document.write(temp);
+               console.log(temp);
+
+            }
+        });
+        var t1 = today;
+        t1.printDate();
+        t1.printTime();
+
+
+    </script>
+</body>
+</html>

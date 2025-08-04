@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>tic-tac-toe game</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="msg-container hide">
+      <p id="msg">winner</p>
+      <button class="new-btn">new game</button>
+    </div>
+    <main>
+      <h1>Tic Tac Toe</h1>
+      <div class="container">
+        <div class="game">
+          <button class="box"></button>
+          <button class="box"></button>
+          <button class="box"></button>
+          <button class="box"></button>
+          <button class="box"></button>
+          <button class="box"></button>
+          <button class="box"></button>
+          <button class="box"></button>
+          <button class="box"></button>
+        </div>
+      </div>
+      <button class="reset">reset game</button>
+    </main>
+    <script>
+      let boxes = document.querySelectorAll(".box");
+      let resetBtn = document.querySelector(".reset");
+      let newBtn = document.querySelector(".new-btn");
+      let msgContainer = document.querySelector(".msg-container");
+      let massage = document.querySelector("#msg");
+
+      turn0 = true;
+      const winPatterns = [
+        [0, 1, 2], // top row
+        [3, 4, 5], // middle row
+        [6, 7, 8], // bottom row
+        [0, 3, 6], // left col
+        [1, 4, 7], // middle col
+        [2, 5, 8], // right col
+        [0, 4, 8], // main diagonal
+        [2, 4, 6], // anti-diagonal
+      ];
+
+      boxes.forEach((box) => {
+        box.addEventListener("click", () => {
+          if (turn0) {
+            box.innerText = "0";
+            turn0 = false;
+          } else {
+            box.innerText = "X";
+            turn0 = true;
+          }
+          box.disabled = true;
+          checkWinner();
+        });
+      });
+
+        const resetGame = () =>{
+          turn0 = true;
+          enableBoxes()
+          msgContainer.classList.add("hide")
+        }
+      const disableBoxes = () =>
+      {
+        for (let box of boxes){
+          box.disabled = true;
+        }
+      }
+      
+      const enableBoxes =() => {
+        for(box of boxes) {
+          box.disabled = false;
+          box.innerText =""
+        }
+      }
+       const showWinner = (winner) =>{
+        msg.innerText =`congratulation winner is ${winner}`
+        msgContainer.classList.remove("hide")
+        disableBoxes()
+      }
+      let checkWinner = () => {
+        for (let pattern of winPatterns) {
+          let pos0Val = boxes[pattern[0]].innerText;
+          let pos1Val = boxes[pattern[1]].innerText;
+          let pos2Val = boxes[pattern[2]].innerText;
+          if (pos0Val != "" && pos1Val != "" && pos2Val != "")
+            if (pos0Val == pos1Val && pos1Val == pos2Val) {
+              console.log("winner" , pos0Val);
+              showWinner(pos1Val);
+            }
+        }
+      };
+      newBtn.addEventListener("click",resetGame);
+      resetBtn.addEventListener("click",resetGame)
+    </script>
+  </body>
+</html>
